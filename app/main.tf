@@ -25,3 +25,14 @@ resource "null_resource" "hello" {
 output "message" {
   value = "app deployed on network ${local.network_name}"
 }
+
+# Reusable module from the Terrakube private registry (published from modules/pet, tag pet-v1.0.0).
+module "pet" {
+  source  = "terrakube-reg.localhost/lab/pet/random"
+  version = "1.0.0"
+  prefix  = "app"
+}
+
+output "pet_name" {
+  value = module.pet.name
+}

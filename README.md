@@ -1,6 +1,6 @@
 # terrakube-lab-sample
 
-Harmless Terraform sample (random, time, null and local providers, no cloud credentials) used to
+Harmless Terraform sample (random, time and null providers, no cloud credentials) used to
 try [Terrakube](https://terrakube.io) on a local kind cluster. The point of the lab is the
 git-driven workflow:
 

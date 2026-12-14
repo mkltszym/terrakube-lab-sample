@@ -23,11 +23,6 @@ resource "null_resource" "hello" {
   }
 }
 
-resource "local_file" "note" {
-  filename = "${path.module}/note.txt"
-  content  = "${var.greeting} @ ${time_static.created.rfc3339}\n"
-}
-
 output "pets" {
   value = random_pet.this[*].id
 }

@@ -1,6 +1,6 @@
 variable "greeting" {
   type    = string
-  default = "hello from terrakube"
+  default = "hello from a terrakube pull request"
 }
 
 variable "pet_count" {

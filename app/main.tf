@@ -26,9 +26,9 @@ output "message" {
   value = "app deployed on network ${local.network_name}"
 }
 
-# Reusable module from the Terrakube private registry (published from modules/pet, tag pet-v1.0.0).
+# Reusable module from the Terrakube private registry (registry entry lab/petname, published from modules/pet, tag pet-v1.0.0).
 module "pet" {
-  source  = "terrakube-reg.localhost/lab/pet/random"
+  source  = "terrakube-reg.localhost/lab/petname/random"
   version = "1.0.0"
   prefix  = "app"
 }

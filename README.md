@@ -6,7 +6,7 @@ git-driven workflow:
 
 | Git event | Terrakube run | Visible as |
 |---|---|---|
-| push to `main` | template **Plan and apply** (waits for approval in the UI) | run in the UI |
+| push to `main` | custom template **Plan, approve, apply** (pauses for manual approval in the UI) | run in the UI |
 | pull request, any branch | template **Plan** (plan only) | commit status `Terrakube - <org> - <workspace>` on the PR |
 
 Plan text is not posted on the PR and no GitHub Action is used; only commit statuses.
@@ -38,5 +38,24 @@ again.
 ## Try it
 - Open a PR that changes `greeting` in `main.tf`: a plan-only run appears and the PR gets a
   Terrakube status.
-- Merge it: a *Plan and apply* run starts on `main`; approve it in the UI, then look at the
-  state, outputs and logs (also in the MinIO console).
+- Merge it: a *Plan, approve, apply* run starts on `main` and waits after the plan; approve it in the
+  UI, then look at the state, outputs and logs (also in the MinIO console).
+
+## Approval template
+The built-in *Plan and apply* template has no approval step and applies immediately. Create this
+template in the organization (Settings, Templates) and use it for the push trigger:
+
+```yaml
+flow:
+  - type: terraformPlan
+    step: 100
+  - type: approval
+    step: 200
+    team: TERRAKUBE_ADMIN
+  - type: terraformApply
+    step: 300
+    requireSavedPlan: true
+```
+
+Always name a `team`; without one anyone who can read the run could approve it.
+`requireSavedPlan` applies the exact plan you reviewed (Terrakube 2.34.0 or later).

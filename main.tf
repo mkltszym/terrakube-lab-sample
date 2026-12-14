@@ -1,3 +1,4 @@
+# No-op change: a comment does not alter the plan (tests the approval gate with nothing to apply).
 variable "greeting" {
   type    = string
   default = "hello from a terrakube pull request"
